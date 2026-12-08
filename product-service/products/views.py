@@ -11,12 +11,14 @@ from .permissions import IsStaffUser, IsCustomerOrStaff, IsAdminUser
 # ===============================
 # PRODUCT LIST + CREATE PRODUCT
 # ===============================
+
 class ProductList(APIView):
+
     authentication_classes = [JWTTokenAuthentication]
 
     def get_permissions(self):
         if self.request.method == 'GET':
-            return [IsCustomerOrStaff()]
+            return [AllowAny()]
         return [IsStaffUser()]
 
     def get(self, request):
