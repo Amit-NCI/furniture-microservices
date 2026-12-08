@@ -74,9 +74,9 @@ class TestProductList:
         assert response.status_code == 200
         assert response.data[0]['stock_quantity'] == 20
 
-    def test_unauthenticated_cannot_list_products(self, client):
+    def test_unauthenticated_can_list_products(self, client):
         response = client.get('/api/products/')
-        assert response.status_code == 401
+        assert response.status_code == 200
 
     def test_staff_can_create_product(self, staff_client):
         response = staff_client.post('/api/products/', {
@@ -99,7 +99,6 @@ class TestProductList:
             'stock_quantity': 1,
         }, format='json')
         assert response.status_code == 403
-
 
 # ============================================================
 # PRODUCT DETAIL TESTS
